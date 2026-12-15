@@ -4,6 +4,6 @@ endif
 
 # add -Wall to try to catch everything we can.
 EXTRA_CFLAGS += -Wall
-EXTRA_CFLAGS += -I$(ANDROID_BUILD_TOP)/motorola/kernel/modules/include
+EXTRA_CFLAGS += -I$(srctree)/../vegas26-modules/motorola/include
 
 obj-m += qpnp_adaptive_charge.o

@@ -1,7 +1,7 @@
 # add -Wall to try to catch everything we can.
 EXTRA_CFLAGS += -Wall
-EXTRA_CFLAGS += -I$(ANDROID_BUILD_TOP)/motorola/kernel/modules/include \
-                -I$(ANDROID_BUILD_TOP)/motorola/kernel/modules/drivers/usb/typec/aw35615fcr
+EXTRA_CFLAGS += -I$(srctree)/../vegas26-modules/motorola/include \
+                -I$(srctree)/../vegas26-modules/motorola/drivers/usb/typec/aw35615fcr
 
 EXTRA_CFLAGS += \
                 -DAW_HAVE_SNK \

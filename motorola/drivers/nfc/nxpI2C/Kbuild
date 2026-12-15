@@ -3,7 +3,7 @@ ifeq ($(ANDROID_BUILD_TOP),)
 ANDROID_BUILD_TOP := $(srctree)/..
 endif
 EXTRA_CFLAGS += -Wall
-EXTRA_CFLAGS += -I$(ANDROID_BUILD_TOP)/motorola/kernel/modules/include
+EXTRA_CFLAGS += -I$(srctree)/../vegas26-modules/motorola/include
 
 obj-m        += nxp_i2c.o
 nxp_i2c-objs:= common.o common_ese.o i2c_drv.o

@@ -7,10 +7,10 @@ $(warning DEVICE_MODULES_PATH=$(DEVICE_MODULES_PATH))
 EXTRA_CFLAGS += \
 		-I$(DEVICE_MODULES_PATH)/drivers/gpu/drm/mediatek/mediatek_v2/ \
 		-I$(DEVICE_MODULES_PATH)/drivers/gpu/drm/
-EXTRA_CFLAGS += -I$(ANDROID_BUILD_TOP)/motorola/kernel/modules/include \
-		-I$(ANDROID_BUILD_TOP)/motorola/kernel/modules/drivers/sensors \
-		-I$(ANDROID_BUILD_TOP)/motorola/kernel/modules/drivers/input/touchscreen/focaltech_0flash_mmi_v3 \
-		-I$(ANDROID_BUILD_TOP)/motorola/kernel/modules/drivers/input/touchscreen/focaltech_0flash_mmi_v3/include
+EXTRA_CFLAGS += -I$(srctree)/../vegas26-modules/motorola/include \
+		-I$(srctree)/../vegas26-modules/motorola/drivers/sensors \
+		-I$(srctree)/../vegas26-modules/motorola/drivers/input/touchscreen/focaltech_0flash_mmi_v3 \
+		-I$(srctree)/../vegas26-modules/motorola/drivers/input/touchscreen/focaltech_0flash_mmi_v3/include
 
 ifneq ($(filter m y, $(CONFIG_BOARD_USES_DOUBLE_TAP_CTRL)),)
 	EXTRA_CFLAGS += -DCONFIG_BOARD_USES_DOUBLE_TAP_CTRL

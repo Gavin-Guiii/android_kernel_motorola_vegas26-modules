@@ -4,10 +4,10 @@ ifeq ($(ANDROID_BUILD_TOP),)
 endif
 
 EXTRA_CFLAGS += -Wall
-EXTRA_CFLAGS += -I$(ANDROID_BUILD_TOP)/motorola/kernel/modules/include \
-                -I$(ANDROID_BUILD_TOP)/motorola/kernel/modules/drivers/usb/typec/sc2150 \
-                -I$(ANDROID_BUILD_TOP)/kernel-5.15/include \
-                -I$(ANDROID_BUILD_TOP)/kernel-5.15/drivers/misc/mediatek/typec/tcpc
+EXTRA_CFLAGS += -I$(srctree)/../vegas26-modules/motorola/include \
+                -I$(srctree)/../vegas26-modules/motorola/drivers/usb/typec/sc2150 \
+                -I$(srctree)/include \
+                -I$(srctree)/drivers/misc/mediatek/typec/tcpc
 
 EXTRA_CFLAGS += \
                 -DAW_HAVE_SNK \
