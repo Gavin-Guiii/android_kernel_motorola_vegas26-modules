@@ -12,6 +12,12 @@ ifndef TOP
     TOP := $(srctree)/..
 endif
 
+# LineageOS builds this with a relative M= and a separate O=, where $(src) is
+# relative to the kernel output directory; make it absolute for the paths below
+ifeq ($(filter /%,$(src)),)
+src := $(srctree)/$(src)
+endif
+
 #ifneq ($(CFG_BT_PM_QOS_CONTROL),)
 #    ccflags-y += -D PM_QOS_CONTROL=1
 #else
@@ -58,7 +64,7 @@ endif
 ###############################################################################
 # To include BT driver dependent header file
 
-WMT_SRC_FOLDER := $(TOP)/vendor/mediatek/kernel_modules/connectivity/common
+WMT_SRC_FOLDER := $(srctree)/../vegas26-modules/connectivity/common
 ccflags-y += -I$(WMT_SRC_FOLDER)/common_main/include
 ccflags-y += -I$(WMT_SRC_FOLDER)/common_main/linux/include
 ifneq ($(CONFIG_MTK_CONNSYS_DEDICATED_LOG_PATH),)
@@ -78,3 +84,6 @@ $(MODULE_NAME)-objs += btmtk_dbg.o btmtk_dbg_tp_evt_if.o
 ifneq ($(CONFIG_MTK_CONNSYS_DEDICATED_LOG_PATH),)
 $(MODULE_NAME)-objs += fw_log_bt.o
 endif
+
+# Symbols from wmt_drv, built before this module
+KBUILD_EXTRA_SYMBOLS += $(objtree)/../vegas26-modules/connectivity/common/Module.symvers
