@@ -1365,9 +1365,6 @@ static int mmi_thermal_ratio(struct pehv_algo_info *info, int ibat, int vbat)
 }
 
 
-#if (LINUX_VERSION_CODE < KERNEL_VERSION(6, 12, 0))
-#define MIN(a, b)			((a) >= (b) ? (b) : (a))
-#endif
 static int pehv_algo_cc_cv_with_ta_cv(struct pehv_algo_info *info)
 {
 	int ret, vbat, ibat, vsys, fcc_min, ratio;
