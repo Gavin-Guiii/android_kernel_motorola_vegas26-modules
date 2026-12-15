@@ -2759,7 +2759,7 @@ static int fts_ts_remove_entry(struct fts_ts_data *ts_data)
 }
 
 #ifdef CONFIG_BOARD_USES_DOUBLE_TAP_CTRL
-static void fts_gesture_type_store()
+static void fts_gesture_type_store(void)
 {
 	int ret = 0, gest_type = 0;
 

@@ -837,7 +837,7 @@ static const struct proc_ops monitor_control_fops = {
 };
 
 #ifdef CONFIG_NVT_LOG_CAPTURE
-int nvt_tp_data_dump_capture ()
+int nvt_tp_data_dump_capture (void)
 {
 	int32_t i = 0;
 	int32_t j = 0;

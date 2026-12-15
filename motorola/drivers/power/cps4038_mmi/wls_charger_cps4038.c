@@ -1201,7 +1201,7 @@ update_fail:
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(6,1,0)
 static void cps_wls_write_password(void)
 #else
-static void cps_wls_write_password()
+static void cps_wls_write_password(void)
 #endif
 {
 //    cps_wls_log(CPS_LOG_DEBG, "[%s] -------write password\n", __func__);
@@ -2119,7 +2119,7 @@ set_int_fail:
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(6,1,0)
 static void cps_bpp_icl_on(void)
 #else
-static void cps_bpp_icl_on()
+static void cps_bpp_icl_on(void)
 #endif
 {
 	Sys_Op_Mode mode_type = Sys_Op_Mode_INVALID;
@@ -2138,7 +2138,7 @@ static void cps_bpp_icl_on()
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(6,1,0)
 static void cps_epp_icl_on(void)
 #else
-static void cps_epp_icl_on()
+static void cps_epp_icl_on(void)
 #endif
 {
 	int icl, vbus;
@@ -5193,7 +5193,7 @@ static int  wls_chg_ops_register(struct cps_wls_chrg_chip *cm)
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(6,1,0)
 static int cps_wls_rx_power_on(void)
 #else
-static int cps_wls_rx_power_on()
+static int cps_wls_rx_power_on(void)
 #endif
 {
 	struct cps_wls_chrg_chip *info = chip;
@@ -5279,7 +5279,7 @@ static int get_pmic_vbus(struct mtk_charger *info, int *vchr)
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(6,1,0)
 static int cps_get_vbus(void)
 #else
-static int cps_get_vbus()
+static int cps_get_vbus(void)
 #endif
 {
 	struct mtk_charger *info = NULL;
@@ -5441,7 +5441,7 @@ static const struct thermal_cooling_device_ops cps_tcd_ops = {
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(6,1,0)
 static void cps_init_charge_hardware(void)
 #else
-static void cps_init_charge_hardware()
+static void cps_init_charge_hardware(void)
 #endif
 {
 	struct cps_wls_chrg_chip *chg = chip;
